@@ -1,8 +1,7 @@
 
-https://github.com/user-attachments/assets/7b75b966-407b-4aaf-bd87-1ff826e3d3ab
+ 
 🎬 Anime Flix App
 
-📌 Description
 A demo Flutter application for browsing and viewing anime details.
 The app is built using Clean Architecture to ensure scalability, testability, and maintainability.
 It includes a Home screen, a Details screen, and an Upgrade Plan module for future extensions.
