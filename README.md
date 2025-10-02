@@ -74,8 +74,8 @@ Dependency Injection: GetIt is used for managing dependencies.
 
 📸 Demo Video
 
- 
+https://github.com/user-attachments/assets/7f467494-6507-4471-91e3-62b6d6f50427
 
-👉    Uploading 2025-10-02_20-47-30.mp4…
+
 
 
