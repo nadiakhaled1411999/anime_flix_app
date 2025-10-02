@@ -1,4 +1,5 @@
 import 'package:anime_flix_app/core/routing/routes.dart';
+import 'package:anime_flix_app/features/home/presentation/widgets/bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:anime_flix_app/core/theming/app_colors.dart';
@@ -35,9 +36,9 @@ class HomeScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 16.h),
 
-                  // Category chips
+
                   SizedBox(
-                    height: 40.h,
+                    height: 32.h,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
                       children: const [
@@ -52,7 +53,7 @@ class HomeScreen extends StatelessWidget {
 
                   SizedBox(height: 20.h),
 
-                  // Anime cards
+
                   SizedBox(
                     height: 280.h,
                     child: ListView.separated(
@@ -60,16 +61,18 @@ class HomeScreen extends StatelessWidget {
                       itemCount: 5,
                       separatorBuilder: (_, __) => SizedBox(width: 16.w),
                       itemBuilder: (context, index) {
-                        return  GestureDetector(
-onTap: (){
-Navigator.pushNamed(context, Routes.detailsScreen);
-},
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.pushNamed(context, Routes.detailsScreen);
+                          },
                           child: AnimeCard(
-                            title: index % 2 == 0 ? "Detective Conan" : "Hunter x Hunter",
+                            title: index % 2 == 0
+                                ? "Detective Conan"
+                                : "Hunter x Hunter",
                             genre: index % 2 == 0 ? "Mystery" : "Adventure",
                             image: AssetImage(
                               index % 2 == 0
-                                  ?  AppAssets.detectiveConan
+                                  ? AppAssets.detectiveConan
                                   : AppAssets.hunterX,
                             ),
                           ),
@@ -80,7 +83,7 @@ Navigator.pushNamed(context, Routes.detailsScreen);
 
                   SizedBox(height: 20.h),
 
-                  // Top Characters
+
                   Text(
                     "Top Characters",
                     style: AppTextStyles.font24BlackBold,
@@ -109,13 +112,13 @@ Navigator.pushNamed(context, Routes.detailsScreen);
                                       ? "One Piece"
                                       : "Unknown",
                           image: AssetImage(
-                            index == 0||index==4
-                                ?AppAssets.gon
+                            index == 0 || index == 4
+                                ? AppAssets.gon
                                 : index == 1
-                                    ?AppAssets.narutoUzumaki
+                                    ? AppAssets.narutoUzumaki
                                     : index == 2
-                                        ?AppAssets.luffy
-                                        :  AppAssets.anime,
+                                        ? AppAssets.luffy
+                                        : AppAssets.anime,
                           ),
                         );
                       },
@@ -128,36 +131,8 @@ Navigator.pushNamed(context, Routes.detailsScreen);
         ),
       ),
 
-      // Bottom Navigation
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: Colors.grey,
-        showUnselectedLabels: true,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            activeIcon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book_outlined),
-            label: 'Library',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Search',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.language),
-            label: 'Explore',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings_outlined),
-            label: 'Settings',
-          ),
-        ],
-      ),
+
+      bottomNavigationBar:BottomNavBar()
     );
   }
 }
@@ -171,24 +146,23 @@ class _CategoryChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(right: 10.w),
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
       decoration: BoxDecoration(
         color: isSelected ? AppColors.primary : Colors.white,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(color: AppColors.primary.withOpacity(0.3)),
       ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: isSelected ? Colors.white : AppColors.primary,
-          fontWeight: FontWeight.w600,
-        ),
+      child: Center(
+        child: Text(label,
+            style: AppTextStyles.font14WhiteBold.copyWith(
+              color: isSelected ? Colors.white : AppColors.primary,
+            )),
       ),
     );
   }
 }
 
- class AnimeCard extends StatelessWidget {
+class AnimeCard extends StatelessWidget {
   final String title;
   final String genre;
   final ImageProvider image;
@@ -207,9 +181,8 @@ class _CategoryChip extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           Container(
-            height: 220.h,
+            height: 230.h,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16.r),
               image: DecorationImage(image: image, fit: BoxFit.cover),
@@ -220,7 +193,8 @@ class _CategoryChip extends StatelessWidget {
                   top: 8,
                   right: 8,
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12.r),
@@ -231,7 +205,7 @@ class _CategoryChip extends StatelessWidget {
                         SizedBox(width: 4.w),
                         Text(
                           "5.0",
-                          style: AppTextStyles.font12GrayMedium,
+                          style: AppTextStyles.font12blackSemibold,
                         ),
                       ],
                     ),
@@ -241,14 +215,17 @@ class _CategoryChip extends StatelessWidget {
             ),
           ),
           SizedBox(height: 8.h),
-
-          Text(
-            title,
-            style: AppTextStyles.font16bluebold,
+          Center(
+            child: Text(
+              title,
+              style: AppTextStyles.font14BlackBold,
+            ),
           ),
-          Text(
-            genre,
-            style: AppTextStyles.font16bluebold,
+          Center(
+            child: Text(
+              genre,
+              style: AppTextStyles.font12GrayMedium,
+            ),
           ),
         ],
       ),
@@ -256,25 +233,25 @@ class _CategoryChip extends StatelessWidget {
   }
 }
 
-
 class _CharacterCard extends StatelessWidget {
   final String name;
   final String anime;
   final ImageProvider image;
 
-  const _CharacterCard({required this.name, required this.anime, required this.image});
+  const _CharacterCard(
+      {required this.name, required this.anime, required this.image});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         CircleAvatar(
-          radius: 40.r,
+          radius: 42.r,
           backgroundImage: image,
         ),
         SizedBox(height: 8.h),
-        Text(name, style: AppTextStyles.font14BlackBold),
-        Text(anime, style: AppTextStyles.font12GrayMedium),
+        Text(name, style: AppTextStyles.font16BlackSemibold),
+        Text(anime, style: AppTextStyles.font14GraySemiBold),
       ],
     );
   }

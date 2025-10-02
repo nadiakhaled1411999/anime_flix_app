@@ -9,7 +9,7 @@ class DetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1C1030), // الخلفية البنفسجي الغامق
+      backgroundColor: const Color(0xFF1C1030),
       body: Column(
         children: [
           Stack(
@@ -29,9 +29,9 @@ class DetailsScreen extends StatelessWidget {
                 ),
               ),
 
-              // اللوجو (خارج الصورة وطالع نصه لبره)
+
               Positioned(
-                bottom: -50, // يخلي الدايرة طالعة لبره الصورة
+                bottom: -50,
                 left: 0,
                 right: 0,
                 child: Center(
@@ -50,7 +50,7 @@ class DetailsScreen extends StatelessWidget {
 
           SizedBox(height: 40.h),
 
-          // التصنيفات (Genres)
+
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -64,7 +64,7 @@ class DetailsScreen extends StatelessWidget {
 
           SizedBox(height: 20.h),
 
-          // الاحصائيات (Views, Clap, Seasons)
+
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Row(
@@ -124,7 +124,7 @@ class DetailsScreen extends StatelessWidget {
     );
   }
 
-  // ويدجت لتصميم الـ Chip
+
   Widget _buildGenreChip(String text) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
@@ -139,7 +139,7 @@ class DetailsScreen extends StatelessWidget {
     );
   }
 
-  // ويدجت للمعلومات (Views - Clap - Seasons)
+
   Widget _buildInfo(IconData icon, String text) {
     return Row(
       children: [
@@ -153,7 +153,7 @@ class DetailsScreen extends StatelessWidget {
     );
   }
 
-  // ويدجت للأزرار
+
   Widget _buildButton(
       IconData icon, String text, Color bgColor, Color textColor) {
     return Expanded(

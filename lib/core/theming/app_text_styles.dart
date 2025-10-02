@@ -10,7 +10,7 @@ class AppTextStyles {
   static TextStyle font24BlackBold = TextStyle(
     fontSize: 24.sp,
     fontWeight: FontWeightHelper.bold,
-    color: Colors.black,
+    color: AppColors.black1,
   );
   static TextStyle font14bluebold = TextStyle(
     fontSize: 14,
@@ -20,7 +20,7 @@ class AppTextStyles {
   static TextStyle font12blackSemibold = const TextStyle(
     fontSize: 12,
     fontWeight: FontWeightHelper.semiBold,
-    color: Colors.black,
+    color: AppColors.black2,
   );
   static TextStyle font14WhiteSemibold = const TextStyle(
     fontSize: 14,
@@ -37,25 +37,25 @@ class AppTextStyles {
     fontWeight: FontWeightHelper.bold,
     color: AppColors.primaryBlue,
   );
-  static TextStyle font16blacksemibold = const TextStyle(
+  static TextStyle font16BlackSemibold = const TextStyle(
     fontSize: 16,
     fontWeight: FontWeightHelper.semiBold,
-    color: Colors.black,
+    color: AppColors.black1,
   );
-  static TextStyle font14Greysemibold = const TextStyle(
-    fontSize: 16,
+  static TextStyle font14GraySemiBold = const TextStyle(
+    fontSize: 14,
     fontWeight: FontWeightHelper.semiBold,
-    color: AppColors.grey,
+    color: AppColors.gray2,
   );
   static TextStyle font14BlackBold = const TextStyle(
     fontSize: 14,
     fontWeight: FontWeightHelper.bold,
-    color: Colors.black,
+    color: AppColors.black1,
   );
   static TextStyle font12GrayMedium = TextStyle(
     fontSize: 12,
     fontWeight: FontWeightHelper.medium,
-    color: AppColors.grey,
+    color: AppColors.gray1,
   );
   static TextStyle font14WhiteBold = TextStyle(
     fontSize: 14,
